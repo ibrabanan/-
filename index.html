@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#100d0b">
+  <meta name="description" content="CRÈME — кофейня-кондитерская. Кофе, десерты и искусство наслаждаться моментом.">
+  <title>CRÈME — искусство наслаждаться</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <a class="brand" href="#top" aria-label="CRÈME — на главную">
+      <span class="brand-name">CRÈME</span>
+      <span class="brand-sub">COFFEE · PATISSERIE</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Главная навигация">
+      <a href="#philosophy">Философия</a>
+      <a href="#collection">Коллекция</a>
+      <a href="#journey">Путь зерна</a>
+      <a href="#menu">Меню</a>
+    </nav>
+    <a class="header-link" href="#visit">Найти нас <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Авторские напитки CRÈME">
+      <div class="hero-backdrop"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span><span id="heroEyebrow">Москва · кофе и искусство</span></p>
+        <p class="hero-index"><span id="slideNumber">01</span> <i></i> 03</p>
+        <h1 id="heroTitle">Моменты,<br>которые <em>вкуснее</em><br>слов.</h1>
+        <p class="hero-description" id="heroDescription">CRÈME — место, где аромат свежего кофе встречается с искусством кондитерского мастерства. Замедлитесь. Почувствуйте момент.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#collection">Открыть коллекцию <span>↗</span></a>
+          <a class="quiet-link" href="#philosophy">Наша философия <span>↓</span></a>
+        </div>
+        <div class="slider-controls" aria-label="Слайды напитков">
+          <button class="slider-arrow" id="slidePrev" type="button" aria-label="Предыдущий напиток">←</button>
+          <div class="slider-dots" id="sliderDots">
+            <button class="slider-dot is-active" type="button" aria-label="Слайд 1" data-slide="0"></button>
+            <button class="slider-dot" type="button" aria-label="Слайд 2" data-slide="1"></button>
+            <button class="slider-dot" type="button" aria-label="Слайд 3" data-slide="2"></button>
+          </div>
+          <button class="slider-arrow" id="slideNext" type="button" aria-label="Следующий напиток">→</button>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="stage-glow"></div>
+        <div class="stage-orbit orbit-one"></div>
+        <div class="stage-orbit orbit-two"></div>
+        <div class="stage-label stage-label-top">SLOW DOWN / SIP / REPEAT</div>
+        <canvas id="coffeeScene" aria-label="Интерактивная трёхмерная чашка кофе"></canvas>
+        <div class="fallback-cup" id="fallbackCup" aria-hidden="true"><div class="fallback-steam"></div><div class="fallback-handle"></div><div class="fallback-coffee"></div></div>
+        <div class="stage-caption"><span id="drinkName">Velvet Latte</span><span id="drinkPrice">590 ₽</span></div>
+        <div class="stage-label stage-label-bottom">CRAFTED WITH CARE · MOSCOW</div>
+      </div>
+      <div class="hero-side-note">A little pause. A lot of pleasure.</div>
+      <a class="scroll-cue" href="#philosophy"><span>Прокрутите вниз</span><i></i></a>
+    </section>
+
+    <section class="philosophy section-pad" id="philosophy">
+      <div class="section-number reveal">01 <span>/</span> МАНИФЕСТ</div>
+      <div class="philosophy-grid">
+        <div class="philosophy-copy reveal">
+          <p class="eyebrow"><span></span> Философия CRÈME</p>
+          <h2>Красота —<br>в <em>деталях.</em></h2>
+          <p class="body-copy">Мы верим, что хороший кофе — это больше, чем напиток. Это маленький ритуал, в котором важно всё: происхождение зерна, температура чашки, текстура молока и тишина между глотками.</p>
+          <a class="under-link" href="#journey">Узнать нашу историю <span>↗</span></a>
+        </div>
+        <div class="cube-composition reveal" id="cubeComposition">
+          <div class="cube-halo"></div>
+          <div class="real-cube" id="realCube" aria-label="Вращающийся куб CRÈME">
+            <div class="cube-face cube-front"><span>CRÈME</span><small>EST. MMXX</small></div>
+            <div class="cube-face cube-back"><span>CRAFT</span></div>
+            <div class="cube-face cube-right"><span>COFFEE</span></div>
+            <div class="cube-face cube-left"><span>PASTRY</span></div>
+            <div class="cube-face cube-top"><span>ART</span></div>
+            <div class="cube-face cube-bottom"><span>TASTE</span></div>
+          </div>
+          <span class="cube-orbit-note">THE ART OF SLOW LIVING</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection section-pad" id="collection">
+      <div class="section-number reveal">02 <span>/</span> ТЁМНАЯ ВИТРИНА</div>
+      <div class="section-heading reveal">
+        <div><p class="eyebrow"><span></span> Авторская коллекция</p><h2>Искушение<br><em>в каждом глотке.</em></h2></div>
+        <p class="body-copy heading-note">Три авторских настроения. Один безупречный вкус. Созданы, чтобы замедлить время.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card reveal">
+          <div class="product-photo photo-latte"><span class="product-tag">01 / SIGNATURE</span><span class="photo-index">01</span><div class="photo-overlay"></div></div>
+          <div class="product-meta"><div><h3>Velvet Latte</h3><p>Двойной эспрессо · нежная молочная текстура</p></div><strong>590 ₽</strong></div>
+        </article>
+        <article class="product-card reveal">
+          <div class="product-photo photo-cloud"><span class="product-tag">02 / SEASONAL</span><span class="photo-index">02</span><div class="photo-overlay"></div></div>
+          <div class="product-meta"><div><h3>Caramel Cloud</h3><p>Сливочная карамель · мягкий кофейный профиль</p></div><strong>650 ₽</strong></div>
+        </article>
+        <article class="product-card reveal">
+          <div class="product-photo photo-noir"><span class="product-tag">03 / SIGNATURE</span><span class="photo-index">03</span><div class="photo-overlay"></div></div>
+          <div class="product-meta"><div><h3>Mocha Noir</h3><p>Тёмный шоколад · насыщенный эспрессо</p></div><strong>620 ₽</strong></div>
+        </article>
+      </div>
+      <div class="collection-foot reveal"><span>МАЛЕНЬКАЯ СЕРИЯ · БОЛЬШОЕ УДОВОЛЬСТВИЕ</span><a href="#menu" class="under-link">Все позиции меню <span>↗</span></a></div>
+    </section>
+
+    <section class="breath reveal" aria-label="Манифест момента">
+      <p class="breath-eyebrow">— 02½ / ПАУЗА</p>
+      <p class="breath-quote">«Кофе — это <em>не</em> напиток.<br>Это <em>разрешение</em> остановиться.»</p>
+      <p class="breath-author">— CRÈME, манифест</p>
+    </section>
+
+    <section class="journey section-pad" id="journey">
+      <div class="section-number reveal">03 <span>/</span> ПУТЬ ЗЕРНА</div>
+      <div class="journey-grid">
+        <div class="journey-visual reveal">
+          <div class="journey-image"></div>
+          <div class="journey-stamp"><span>FROM<br>BEAN</span><i>TO CUP</i></div>
+          <span class="journey-photo-caption">A JOURNEY OF FLAVOUR · 001</span>
+        </div>
+        <div class="journey-copy reveal">
+          <p class="eyebrow"><span></span> От земли до чашки</p>
+          <h2>История<br>одного <em>зерна.</em></h2>
+          <p class="body-copy">Большой вкус начинается задолго до первой чашки. Мы выбираем зерно с характером, бережно раскрываем его потенциал и превращаем каждую деталь в часть вашего кофейного ритуала.</p>
+          <div class="journey-steps">
+            <div class="journey-step"><span>01</span><div><h3>Происхождение</h3><p>Зёрна с характером и понятной историей происхождения.</p></div><b aria-hidden="true">+</b></div>
+            <div class="journey-step"><span>02</span><div><h3>Обжарка</h3><p>Точный профиль, который подчёркивает природный вкус.</p></div><b aria-hidden="true">+</b></div>
+            <div class="journey-step"><span>03</span><div><h3>Мастерство</h3><p>Бариста превращает внимание к деталям в удовольствие.</p></div><b aria-hidden="true">+</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section section-pad" id="menu">
+      <div class="section-number reveal">04 <span>/</span> МЕНЮ</div>
+      <div class="section-heading menu-heading reveal">
+        <div><p class="eyebrow"><span></span> Вкус момента</p><h2>Выберите своё<br><em>настроение.</em></h2></div>
+        <p class="body-copy heading-note">Любимая классика и авторские сочетания — для неспешных утр и долгих разговоров.</p>
+      </div>
+      <div class="menu-layout">
+        <div class="menu-photo reveal"><div class="menu-photo-caption"><span>THE PERFECT PAIRING</span><strong>Кофе и что-то<br><em>к нему.</em></strong></div></div>
+        <div class="menu-list reveal">
+          <div class="menu-category"><span>01 — КОФЕ</span><span>COFFEE</span></div>
+          <div class="menu-item"><div><h3>Espresso</h3><p>Плотный, выразительный, чистый вкус</p></div><strong>290 ₽</strong></div>
+          <div class="menu-item"><div><h3>Flat White</h3><p>Двойной эспрессо · бархатное молоко</p></div><strong>430 ₽</strong></div>
+          <div class="menu-item"><div><h3>Vanilla Raf</h3><p>Эспрессо · сливки · натуральная ваниль</p></div><strong>490 ₽</strong></div>
+          <div class="menu-category pastry-category"><span>02 — ДЕСЕРТЫ</span><span>PATISSERIE</span></div>
+          <div class="menu-item"><div><h3>Pistachio Croissant</h3><p>Слоёное тесто · фисташковый крем</p></div><strong>560 ₽</strong></div>
+          <div class="menu-item"><div><h3>Basque Cheesecake</h3><p>Нежная текстура · карамельная корочка</p></div><strong>520 ₽</strong></div>
+          <div class="menu-item"><div><h3>Chocolate Tart</h3><p>Тёмный шоколад · морская соль</p></div><strong>580 ₽</strong></div>
+          <p class="menu-disclaimer">Позиции и цены представлены как часть дизайн-концепции.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="visit">
+    <div class="footer-top reveal">
+      <div><p class="eyebrow"><span></span> 05 / Будем рады вам</p><h2>Ваш новый<br><em>любимый ритуал.</em></h2><p class="body-copy footer-address">Москва · адрес кофейни будет добавлен</p></div>
+      <a class="button button-light" href="mailto:hello@creme.cafe">Связаться с нами <span>↗</span></a>
+    </div>
+    <div class="footer-bottom"><a class="brand" href="#top"><span class="brand-name">CRÈME</span><span class="brand-sub">COFFEE · PATISSERIE</span></a><span>© CRÈME 2026</span><span>COFFEE · PATISSERIE · MOMENTS</span><a href="#top">НАВЕРХ ↑</a></div>
+    <p class="demo-note">Демонстрационный концепт сайта. Название, меню, адрес и цены условные.</p>
+  </footer>
+
+  <script>
+    window.__creme3dReady = false;
+    window.addEventListener('load', () => setTimeout(() => {
+      if (!window.__creme3dReady) document.getElementById('fallbackCup')?.classList.add('is-visible');
+    }, 2200));
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
